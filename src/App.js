@@ -16,7 +16,7 @@ const initialPlayers = [
 ];
 
 function App() {
-    const [players, setPlayers] = useState(initialPlayers);
+    const [players] = useState(initialPlayers);
     const [selectedPlayerId, setSelectedPlayerId] = useState(null);
     const [lineup, setLineup] = useState({});
     
