@@ -1,38 +1,84 @@
-.App {
-  text-align: center;
+body {
+    background-color: #f0f2f5;
+    color: #333;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.header {
+    background-color: #004d40;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.football-pitch {
+    background-image: url('/public/camps.jpg'); /* URL de la imagen del campo */
+    background-size: cover;
+    background-position: center;
+    height: 700px;
+    width: 100%;
+    position: relative;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.player-position {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.85);
+    border: 2px solid #004d40;
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    font-weight: bold;
+    font-size: 12px;
+    text-align: center;
 }
 
-.App-link {
-  color: #61dafb;
+.player-position:hover {
+    transform: scale(1.1);
+    background-color: rgba(255, 255, 255, 1);
+    border-color: #ffc107;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.player-position .position-name {
+    font-size: 10px;
+    color: #555;
+}
+
+/* Posiciones específicas para la formación 4-3-3 */
+.pos-POR { top: 5%; left: 50%; transform: translateX(-50%); }
+.pos-LTD { top: 25%; left: 85%; transform: translateX(-50%); }
+.pos-DFC1 { top: 20%; left: 65%; transform: translateX(-50%); }
+.pos-DFC2 { top: 20%; left: 35%; transform: translateX(-50%); }
+.pos-LTI { top: 25%; left: 15%; transform: translateX(-50%); }
+.pos-MC1 { top: 50%; left: 70%; transform: translateX(-50%); }
+.pos-MC2 { top: 55%; left: 50%; transform: translateX(-50%); }
+.pos-MC3 { top: 50%; left: 30%; transform: translateX(-50%); }
+.pos-ED { top: 78%; left: 80%; transform: translateX(-50%); }
+.pos-DC { top: 85%; left: 50%; transform: translateX(-50%); }
+.pos-EI { top: 78%; left: 20%; transform: translateX(-50%); }
+
+.player-pool {
+    max-height: 700px;
+    overflow-y: auto;
+}
+
+.list-group-item.selected {
+    background-color: #004d40 !important;
+    color: white !important;
+    border-color: #ffc107 !important;
+}
+
+.list-group-item.assigned {
+    background-color: #e9ecef;
+    color: #6c757d;
+    text-decoration: line-through;
+    pointer-events: none;
 }
